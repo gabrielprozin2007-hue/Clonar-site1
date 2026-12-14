@@ -373,6 +373,52 @@ async function copyPixCode() {
   }
 }
 
+async function startSandboxCheckout() {
+  if (cartTotal() <= 0) {
+    showToast("Adicione um produto antes de iniciar o checkout.");
+    return;
+  }
+
+  const originalLabel = checkoutButton.textContent;
+  checkoutButton.disabled = true;
+  checkoutButton.textContent = "Conectando ao sandbox...";
+
+  try {
+    const response = await fetch("/api/create-payment", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        items: cart.map(({ id, quantity }) => ({ id, quantity })),
+      }),
+    });
+
+    let result;
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error("O backend não respondeu. Abra a loja pela implantação Vercel.");
+    }
+
+    if (!response.ok) {
+      throw new Error(result.error || "Não foi possível iniciar o checkout sandbox.");
+    }
+    if (typeof result.checkoutUrl !== "string") {
+      throw new Error("O backend não retornou o link de checkout sandbox.");
+    }
+
+    window.location.assign(result.checkoutUrl);
+  } catch (error) {
+    showToast(
+      error instanceof Error
+        ? error.message
+        : "Não foi possível conectar ao Mercado Pago Sandbox.",
+    );
+  } finally {
+    checkoutButton.disabled = false;
+    checkoutButton.textContent = originalLabel;
+  }
+}
+
 document.querySelector("#search-form").addEventListener("submit", (event) => {
   event.preventDefault();
   searchTerm = searchInput.value;
@@ -429,7 +475,8 @@ document.querySelector("#cart-items").addEventListener("click", (event) => {
 document.querySelector("#cart-open").addEventListener("click", openCart);
 document.querySelector("#cart-close").addEventListener("click", closeCart);
 backdrop.addEventListener("click", closeCart);
-checkoutButton.addEventListener("click", openPixPayment);
+checkoutButton.addEventListener("click", startSandboxCheckout);
+document.querySelector("#pix-direct").addEventListener("click", openPixPayment);
 document.querySelector("#pix-close").addEventListener("click", closePixPayment);
 document.querySelector("#pix-back").addEventListener("click", closePixPayment);
 document.querySelector("#pix-copy").addEventListener("click", copyPixCode);

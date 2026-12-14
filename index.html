@@ -81,7 +81,7 @@
         <div class="hero-copy">
           <span class="eyebrow"><span class="eyebrow-dot"></span> DESCOBRIU, GOSTOU, É SEU</span>
           <h1>Seu próximo achado.<br /><span>Seu próximo sorriso.</span></h1>
-          <p>Explore várias categorias: cada produto custa R$ 1,00. O pagamento Pix é real, não um teste de sandbox.</p>
+          <p>Todos os produtos custam R$ 1,00. O checkout Mercado Pago é sandbox na Vercel; o Pix direto transfere dinheiro real.</p>
           <a class="hero-cta" href="#produtos">Explorar produtos <span aria-hidden="true">→</span></a>
           <div class="hero-proof">
             <div class="avatar-stack" aria-hidden="true"><i>J</i><i>M</i><i>A</i></div>
@@ -163,9 +163,10 @@
       <div class="cart-empty" id="cart-empty"><span>♡</span><h3>Seu carrinho está esperando</h3><p>Encontre algo que tenha a sua cara.</p><button class="hero-cta" id="continue-shopping" type="button">Explorar produtos <span aria-hidden="true">→</span></button></div>
       <div class="drawer-footer" id="drawer-footer" hidden>
         <div class="subtotal-row"><span>Subtotal</span><strong id="cart-subtotal">R$ 0,00</strong></div>
-        <p>O Pix transfere dinheiro de verdade. Este catálogo não registra pedidos nem entregas. Frete não incluído.</p>
-        <button class="checkout-button" id="checkout-button" type="button">Gerar Pix para pagar <span aria-hidden="true">→</span></button>
-        <span class="demo-disclaimer">Pix real · pagamento sem confirmação automática</span>
+        <p>O sandbox do Mercado Pago só funciona na implantação Vercel com credenciais de teste. Frete não incluído.</p>
+        <button class="checkout-button" id="checkout-button" type="button">Testar checkout Mercado Pago <span aria-hidden="true">→</span></button>
+        <button class="pix-cancel" id="pix-direct" type="button">Pix direto real (sem sandbox)</button>
+        <span class="demo-disclaimer">Use o endereço Vercel para testar o gateway; GitHub Pages não executa o backend.</span>
       </div>
     </aside>
     <div class="pix-dialog" id="pix-dialog" role="dialog" aria-modal="true" aria-labelledby="pix-title" hidden>
