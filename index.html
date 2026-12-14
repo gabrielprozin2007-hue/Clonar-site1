@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Descubra produtos escolhidos para você na Vitrina."
+    />
+    <title>Vitrina — boas escolhas, todo dia</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%236c55db'/%3E%3Ctext x='18' y='25' text-anchor='middle' font-size='24' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="topline">
+      <div class="container topline-inner">
+        <span>✨ Achados que combinam com você</span>
+        <span class="topline-note">Compra demonstrativa · Sem pagamentos reais</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-main">
+        <a class="brand" href="#" aria-label="Vitrina, início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M5 10.5 18 4l13 6.5v15L18 32 5 25.5v-15Z" fill="currentColor" />
+              <path d="m5.5 10.7 12.5 6.2 12.5-6.2M18 17v14" stroke="#fff" stroke-width="2" stroke-linejoin="round" />
+              <path d="m11 7.5 13 6.7" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span>vitrina<span class="brand-dot">.</span></span>
+        </a>
+
+        <form class="search" id="search-form" role="search">
+          <label class="sr-only" for="search-input">Buscar produtos</label>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8" />
+            <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <input id="search-input" type="search" placeholder="O que você está procurando?" autocomplete="off" />
+          <button type="submit">Buscar</button>
+        </form>
+
+        <div class="header-actions">
+          <span class="delivery-note"><span class="pin">⌖</span><span>Entrega para<br /><strong>todo o Brasil</strong></span></span>
+          <button class="cart-trigger" id="cart-open" type="button" aria-label="Abrir carrinho">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="M3.5 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 1.9-1.4l1.5-6.2H7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="10" cy="20" r="1.3" fill="currentColor" />
+              <circle cx="18" cy="20" r="1.3" fill="currentColor" />
+            </svg>
+            <span class="cart-count" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+      <nav class="category-nav" aria-label="Categorias">
+        <div class="container category-nav-inner">
+          <button class="nav-category active" type="button" data-category="Todos">☼ <span>Explorar tudo</span></button>
+          <button class="nav-category" type="button" data-category="Tecnologia">⌘ <span>Tecnologia</span></button>
+          <button class="nav-category" type="button" data-category="Casa">⌂ <span>Casa</span></button>
+          <button class="nav-category" type="button" data-category="Moda">✳ <span>Moda</span></button>
+          <button class="nav-category" type="button" data-category="Beleza">✿ <span>Beleza</span></button>
+          <button class="nav-category" type="button" data-category="Esportes">↗ <span>Esportes</span></button>
+          <span class="nav-spacer"></span>
+          <span class="secure-note"><span>✓</span> Comprar é simples e seguro</span>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> SEU PRÓXIMO FAVORITO ESTÁ AQUI</span>
+          <h1>Boas escolhas.<br /><span>Melhores descobertas.</span></h1>
+          <p>Uma seleção especial de coisas que deixam o seu dia ainda melhor.</p>
+          <a class="hero-cta" href="#produtos">Explorar produtos <span aria-hidden="true">→</span></a>
+          <div class="hero-proof">
+            <div class="avatar-stack" aria-hidden="true"><i>J</i><i>M</i><i>A</i></div>
+            <span><strong>Gente de verdade,</strong> boas escolhas todos os dias</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-sparkle sparkle-one">✦</div>
+          <div class="hero-sparkle sparkle-two">✧</div>
+          <div class="hero-product-card">
+            <div class="hero-image-wrap">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=700&amp;q=85" data-art="🎧" alt="" />
+              <span class="hero-image-tag">ESCOLHA DA SEMANA</span>
+            </div>
+            <div class="hero-product-info"><span>Som que inspira</span><strong>Seu momento, no seu ritmo.</strong></div>
+          </div>
+          <div class="floating-note"><span class="floating-icon">♡</span><span>Achado especial<br /><strong>pra você</strong></span></div>
+          <div class="floating-sticker">feito<br />pra curtir <span>✦</span></div>
+        </div>
+        <div class="hero-decor hero-decor-one"></div>
+        <div class="hero-decor hero-decor-two"></div>
+      </section>
+
+      <section class="benefits container" aria-label="Vantagens">
+        <div class="benefit"><span class="benefit-icon violet">↗</span><span><strong>Achados incríveis</strong><small>Uma seleção feita com carinho</small></span></div>
+        <div class="benefit"><span class="benefit-icon mint">✓</span><span><strong>Compra sem complicação</strong><small>Uma experiência simples e leve</small></span></div>
+        <div class="benefit"><span class="benefit-icon peach">♡</span><span><strong>Seu estilo, suas escolhas</strong><small>Tem sempre algo novo por aqui</small></span></div>
+      </section>
+
+      <section class="products-section container" id="produtos">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">UMA VITRINE DE POSSIBILIDADES</span>
+            <h2 id="products-heading">Achados para chamar de seus <span>✦</span></h2>
+            <p class="section-subtitle" id="results-label">Produtos escolhidos para deixar seu dia mais especial.</p>
+          </div>
+          <label class="sort-control">Ordenar por
+            <select id="sort-select" aria-label="Ordenar produtos">
+              <option value="featured">Em destaque</option>
+              <option value="price-low">Menor preço</option>
+              <option value="price-high">Maior preço</option>
+            </select>
+          </label>
+        </div>
+        <div class="active-filters" id="active-filters" aria-live="polite"></div>
+        <div class="product-grid" id="product-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span>⌕</span>
+          <h3>Não encontramos esse achado</h3>
+          <p>Tente buscar por outro nome ou escolha uma categoria diferente.</p>
+          <button class="text-button" id="clear-search" type="button">Ver todos os produtos</button>
+        </div>
+      </section>
+
+      <section class="newsletter container">
+        <div class="newsletter-mark" aria-hidden="true">✦</div>
+        <div><span class="section-kicker">UM BILHETE DA VITRINA</span><h2>Novidades boas chegam por aqui.</h2><p>Essa vitrine é uma demonstração. Volte sempre para descobrir novos produtos.</p></div>
+        <a href="#produtos" class="newsletter-link">Continuar explorando <span aria-hidden="true">→</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand footer-brand" href="#" aria-label="Vitrina, início"><span class="brand-mark" aria-hidden="true">✦</span><span>vitrina<span class="brand-dot">.</span></span></a>
+        <span>Uma vitrine demonstrativa, feita para descobrir boas escolhas.</span>
+        <span class="footer-copy">© 2025 Vitrina</span>
+      </div>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-hidden="true">
+      <div class="drawer-header">
+        <div><span class="section-kicker">SUAS BOAS ESCOLHAS</span><h2 id="cart-title">Seu carrinho <span id="drawer-count">(0)</span></h2></div>
+        <button class="icon-button" id="cart-close" type="button" aria-label="Fechar carrinho">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty"><span>♡</span><h3>Seu carrinho está esperando</h3><p>Encontre algo que tenha a sua cara.</p><button class="hero-cta" id="continue-shopping" type="button">Explorar produtos <span aria-hidden="true">→</span></button></div>
+      <div class="drawer-footer" id="drawer-footer" hidden>
+        <div class="subtotal-row"><span>Subtotal</span><strong id="cart-subtotal">R$ 0,00</strong></div>
+        <p>Frete e detalhes seriam combinados no checkout.</p>
+        <button class="checkout-button" id="checkout-button" type="button">Continuar para compra <span aria-hidden="true">→</span></button>
+        <span class="demo-disclaimer">Checkout demonstrativo · Nenhum pedido será realizado</span>
+      </div>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
