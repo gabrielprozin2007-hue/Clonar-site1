@@ -43,7 +43,7 @@ async function withSandboxEnvironment(run) {
   }
 }
 
-test("creates a sandbox preference using server-side prices", async () => {
+test("creates a sandbox preference with server-priced product line items", async () => {
   await withSandboxEnvironment(async () => {
     let preference;
     global.fetch = async (url, options) => {
@@ -71,10 +71,51 @@ test("creates a sandbox preference using server-side prices", async () => {
     );
 
     assert.equal(response.statusCode, 201);
-    assert.equal(preference.items[0].unit_price, 2);
+    assert.equal(preference.items[0].title, "Fone Pulse sem fio");
+    assert.equal(preference.items[0].quantity, 2);
+    assert.equal(preference.items[0].unit_price, 1);
     assert.equal(preference.items[0].currency_id, "BRL");
+    assert.equal(preference.items.length, 1);
     assert.match(response.body.checkoutUrl, /^https:\/\/sandbox\.mercadopago\.com\.br\//);
     assert.match(response.body.externalReference, /^rufino-test-/);
+  });
+});
+
+test("creates separate preference lines for different cart products", async () => {
+  await withSandboxEnvironment(async () => {
+    let preference;
+    global.fetch = async (url, options) => {
+      preference = JSON.parse(options.body);
+      return {
+        ok: true,
+        json: async () => ({
+          sandbox_init_point: "https://sandbox.mercadopago.com/checkout/v1/redirect?pref_id=test",
+        }),
+      };
+    };
+
+    const response = createResponse();
+    await handler(
+      {
+        method: "POST",
+        body: {
+          items: [
+            { id: "fone-pulse", quantity: 2 },
+            { id: "tenis-urbano", quantity: 1 },
+          ],
+        },
+      },
+      response,
+    );
+
+    assert.equal(response.statusCode, 201);
+    assert.deepEqual(
+      preference.items.map(({ title, quantity, unit_price }) => ({ title, quantity, unit_price })),
+      [
+        { title: "Fone Pulse sem fio", quantity: 2, unit_price: 1 },
+        { title: "Tênis urbano movimento", quantity: 1, unit_price: 1 },
+      ],
+    );
   });
 });
 

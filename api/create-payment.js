@@ -1,27 +1,27 @@
 const { randomUUID } = require("node:crypto");
 
-const productIds = new Set([
-  "fone-pulse",
-  "tenis-urbano",
-  "relogio-tempo",
-  "camera-instantanea",
-  "perfume-jardim",
-  "mochila-caminhos",
-  "lampada-acolhe",
-  "garrafa-movimento",
-  "caixa-som",
-  "teclado-compacto",
-  "bolsa-casual",
-  "camiseta-basica",
-  "caneca-ceramica",
-  "almofada-conforto",
-  "hidratante-suave",
-  "skincare-essencial",
-  "tapete-yoga",
-  "corda-treino",
-  "oculos-urbanos",
-  "bola-fitness",
-]);
+const products = {
+  "fone-pulse": "Fone Pulse sem fio",
+  "tenis-urbano": "Tênis urbano movimento",
+  "relogio-tempo": "Relógio tempo leve",
+  "camera-instantanea": "Câmera instantânea retrô",
+  "perfume-jardim": "Perfume Jardim Solar",
+  "mochila-caminhos": "Mochila para novos caminhos",
+  "lampada-acolhe": "Luminária aconchego",
+  "garrafa-movimento": "Garrafa movimento 700 ml",
+  "caixa-som": "Caixa de som portátil",
+  "teclado-compacto": "Teclado compacto",
+  "bolsa-casual": "Bolsa casual do dia a dia",
+  "camiseta-basica": "Camiseta básica essencial",
+  "caneca-ceramica": "Caneca de cerâmica",
+  "almofada-conforto": "Almofada toque macio",
+  "hidratante-suave": "Hidratante cuidado suave",
+  "skincare-essencial": "Sérum rotina essencial",
+  "tapete-yoga": "Tapete para alongamento",
+  "corda-treino": "Corda de treino",
+  "oculos-urbanos": "Óculos de sol urbanos",
+  "bola-fitness": "Bola para treino funcional",
+};
 
 function respond(res, status, body) {
   return res.status(status).json(body);
@@ -41,7 +41,7 @@ module.exports = async function handler(req, res) {
   }
 
   const items = req.body && req.body.items;
-  if (!Array.isArray(items) || items.length === 0 || items.length > productIds.size) {
+  if (!Array.isArray(items) || items.length === 0 || items.length > Object.keys(products).length) {
     return respond(res, 400, { error: "O carrinho está vazio ou é inválido." });
   }
 
@@ -51,7 +51,7 @@ module.exports = async function handler(req, res) {
     if (
       !item ||
       typeof item.id !== "string" ||
-      !productIds.has(item.id) ||
+      !Object.hasOwn(products, item.id) ||
       seenIds.has(item.id) ||
       !Number.isSafeInteger(item.quantity) ||
       item.quantity < 1 ||
@@ -61,6 +61,9 @@ module.exports = async function handler(req, res) {
     }
     seenIds.add(item.id);
     quantityTotal += item.quantity;
+    if (quantityTotal > 999) {
+      return respond(res, 400, { error: "O carrinho excede o limite de unidades por pedido." });
+    }
   }
 
   const siteOrigin = process.env.APP_URL
@@ -70,14 +73,12 @@ module.exports = async function handler(req, res) {
       : null;
   const externalReference = `rufino-test-${randomUUID()}`;
   const preference = {
-    items: [
-      {
-        title: "Pedido de teste - Rufino Store",
-        quantity: 1,
-        unit_price: quantityTotal,
-        currency_id: "BRL",
-      },
-    ],
+    items: items.map((item) => ({
+      title: products[item.id],
+      quantity: item.quantity,
+      unit_price: 1,
+      currency_id: "BRL",
+    })),
     external_reference: externalReference,
     metadata: { environment: "sandbox" },
   };
