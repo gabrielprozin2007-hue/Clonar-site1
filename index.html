@@ -16,13 +16,14 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script src="pix.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
     <div class="topline">
       <div class="container topline-inner">
-        <span>✨ Rufino Store · produtos a R$ 1,00 para testes</span>
-        <span class="topline-note">Modo de demonstração · Sem pagamentos reais</span>
+        <span>✨ Rufino Store · produtos por R$ 1,00</span>
+        <span class="topline-note">Pix real · catálogo de demonstração, sem pedido ou entrega</span>
       </div>
     </div>
 
@@ -50,7 +51,7 @@
         </form>
 
         <div class="header-actions">
-          <span class="delivery-note"><span class="pin">⌖</span><span>Entrega para<br /><strong>todo o Brasil</strong></span></span>
+          <span class="delivery-note"><span class="pin">R$</span><span>Preço por item<br /><strong>R$ 1,00</strong></span></span>
           <button class="cart-trigger" id="cart-open" type="button" aria-label="Abrir carrinho">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
               <path d="M3.5 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 1.9-1.4l1.5-6.2H7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
@@ -70,7 +71,7 @@
           <button class="nav-category" type="button" data-category="Beleza">✿ <span>Beleza</span></button>
           <button class="nav-category" type="button" data-category="Esportes">↗ <span>Esportes</span></button>
           <span class="nav-spacer"></span>
-          <span class="secure-note"><span>✦</span> Catálogo em modo de teste</span>
+          <span class="secure-note"><span>✦</span> Confira o destinatário do Pix</span>
         </div>
       </nav>
     </header>
@@ -80,7 +81,7 @@
         <div class="hero-copy">
           <span class="eyebrow"><span class="eyebrow-dot"></span> DESCOBRIU, GOSTOU, É SEU</span>
           <h1>Seu próximo achado.<br /><span>Seu próximo sorriso.</span></h1>
-          <p>Explore novidades de várias categorias com preços promocionais de teste: R$ 1,00 por produto.</p>
+          <p>Explore várias categorias: cada produto custa R$ 1,00. O pagamento Pix é real, não um teste de sandbox.</p>
           <a class="hero-cta" href="#produtos">Explorar produtos <span aria-hidden="true">→</span></a>
           <div class="hero-proof">
             <div class="avatar-stack" aria-hidden="true"><i>J</i><i>M</i><i>A</i></div>
@@ -97,7 +98,7 @@
               <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=700&amp;q=85" data-art="🎧" alt="" />
               <span class="hero-image-tag">ACHADO RUFINO</span>
             </div>
-            <div class="hero-product-info"><span>Preço de teste</span><strong>Todos os produtos por R$ 1,00.</strong></div>
+            <div class="hero-product-info"><span>Preço por unidade</span><strong>Todos os produtos por R$ 1,00.</strong></div>
           </div>
           <div class="floating-note"><span class="floating-icon">♡</span><span>Achado especial<br /><strong>pra você</strong></span></div>
           <div class="floating-sticker">feito<br />pra curtir <span>✦</span></div>
@@ -108,7 +109,7 @@
 
       <section class="benefits container" aria-label="Vantagens">
         <div class="benefit"><span class="benefit-icon violet">↗</span><span><strong>Achados incríveis</strong><small>Uma seleção feita com carinho</small></span></div>
-        <div class="benefit"><span class="benefit-icon mint">✓</span><span><strong>Teste sem cobrança</strong><small>O checkout é apenas demonstrativo</small></span></div>
+        <div class="benefit"><span class="benefit-icon mint">✓</span><span><strong>Pix copia e cola</strong><small>Confira o destinatário antes de pagar</small></span></div>
         <div class="benefit"><span class="benefit-icon peach">♡</span><span><strong>Seu estilo, suas escolhas</strong><small>Tem sempre algo novo por aqui</small></span></div>
       </section>
 
@@ -139,7 +140,7 @@
 
       <section class="newsletter container">
         <div class="newsletter-mark" aria-hidden="true">✦</div>
-        <div><span class="section-kicker">UM BILHETE DA RUFINO STORE</span><h2>Novidades boas chegam por aqui.</h2><p>Esta loja está em modo de teste. Nenhum pagamento ou pedido será processado.</p></div>
+        <div><span class="section-kicker">UM BILHETE DA RUFINO STORE</span><h2>Confira antes de pagar.</h2><p>O Pix transfere dinheiro de verdade. A loja não confirma pagamentos automaticamente; confira o destinatário no app do seu banco.</p></div>
         <a href="#produtos" class="newsletter-link">Continuar explorando <span aria-hidden="true">→</span></a>
       </section>
     </main>
@@ -147,7 +148,7 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <a class="brand footer-brand" href="#" aria-label="Rufino Store, início"><span class="brand-mark" aria-hidden="true">✦</span><span>Rufino<span class="brand-dot"> Store</span></span></a>
-        <span>Loja em modo de demonstração · preços de teste de R$ 1,00.</span>
+        <span>Pix direto · valores reais · sem confirmação automática.</span>
         <span class="footer-copy">© 2026 Rufino Store</span>
       </div>
     </footer>
@@ -162,11 +163,29 @@
       <div class="cart-empty" id="cart-empty"><span>♡</span><h3>Seu carrinho está esperando</h3><p>Encontre algo que tenha a sua cara.</p><button class="hero-cta" id="continue-shopping" type="button">Explorar produtos <span aria-hidden="true">→</span></button></div>
       <div class="drawer-footer" id="drawer-footer" hidden>
         <div class="subtotal-row"><span>Subtotal</span><strong id="cart-subtotal">R$ 0,00</strong></div>
-        <p>O total é apenas demonstrativo. Não há cobrança ou envio de pedidos.</p>
-        <button class="checkout-button" id="checkout-button" type="button">Simular checkout <span aria-hidden="true">→</span></button>
-        <span class="demo-disclaimer">Sem gateway ativo · Nenhum pagamento será realizado</span>
+        <p>O Pix transfere dinheiro de verdade. Este catálogo não registra pedidos nem entregas. Frete não incluído.</p>
+        <button class="checkout-button" id="checkout-button" type="button">Gerar Pix para pagar <span aria-hidden="true">→</span></button>
+        <span class="demo-disclaimer">Pix real · pagamento sem confirmação automática</span>
       </div>
     </aside>
+    <div class="pix-dialog" id="pix-dialog" role="dialog" aria-modal="true" aria-labelledby="pix-title" hidden>
+      <section class="pix-panel">
+        <div class="pix-header">
+          <div><span class="section-kicker">PAGAMENTO PIX</span><h2 id="pix-title">Pague pelo app do seu banco</h2></div>
+          <button class="icon-button" id="pix-close" type="button" aria-label="Fechar pagamento Pix">×</button>
+        </div>
+        <p class="pix-warning"><strong>Atenção:</strong> este é um Pix real, não um pagamento de sandbox. Os itens são de demonstração e esta loja não registra pedidos nem entregas. Confira destinatário e valor no banco antes de confirmar.</p>
+        <div class="pix-total"><span>Total a pagar</span><strong id="pix-amount">R$ 0,00</strong></div>
+        <label class="pix-code-label" for="pix-code">Pix copia e cola</label>
+        <textarea id="pix-code" rows="4" readonly spellcheck="false" aria-describedby="pix-help"></textarea>
+        <p class="pix-recipient">Chave Pix: <strong id="pix-key"></strong></p>
+        <p class="pix-help" id="pix-help">Após pagar, confirme a transferência diretamente no app do banco. Esta loja não verifica o recebimento nem confirma pedidos.</p>
+        <div class="pix-actions">
+          <button class="checkout-button" id="pix-copy" type="button">Copiar código Pix</button>
+          <button class="pix-cancel" id="pix-back" type="button">Voltar ao carrinho</button>
+        </div>
+      </section>
+    </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

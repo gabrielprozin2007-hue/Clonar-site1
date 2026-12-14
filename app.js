@@ -193,6 +193,10 @@ const emptyState = document.querySelector("#empty-state");
 const cartDrawer = document.querySelector("#cart-drawer");
 const backdrop = document.querySelector("#drawer-backdrop");
 const toast = document.querySelector("#toast");
+const pixDialog = document.querySelector("#pix-dialog");
+const pixCode = document.querySelector("#pix-code");
+const pixAmount = document.querySelector("#pix-amount");
+const checkoutButton = document.querySelector("#checkout-button");
 
 let activeCategory = "Todos";
 let searchTerm = "";
@@ -219,6 +223,13 @@ function loadCart() {
 
 function saveCart() {
   localStorage.setItem(cartStorageKey, JSON.stringify(cart));
+}
+
+function cartTotal() {
+  return cart.reduce((total, item) => {
+    const product = products.find((entry) => entry.id === item.id);
+    return total + product.price * item.quantity;
+  }, 0);
 }
 
 function renderProducts() {
@@ -252,7 +263,7 @@ function renderProducts() {
           <div class="product-price-row">
             <div class="product-price">
               <strong>${money.format(product.price)}</strong>
-              <small>Preço de teste</small>
+              <small>R$ 1,00 por unidade</small>
             </div>
             <button class="add-cart" type="button" data-add="${product.id}" aria-label="Adicionar ${product.name} ao carrinho">+</button>
           </div>
@@ -275,10 +286,7 @@ function renderProducts() {
 
 function renderCart() {
   const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
-  const subtotal = cart.reduce((total, item) => {
-    const product = products.find((entry) => entry.id === item.id);
-    return total + product.price * item.quantity;
-  }, 0);
+  const subtotal = cartTotal();
 
   document.querySelector("#cart-count").textContent = itemCount;
   document.querySelector("#drawer-count").textContent = `(${itemCount})`;
@@ -332,6 +340,37 @@ function closeCart() {
     if (!cartDrawer.classList.contains("open")) backdrop.hidden = true;
   }, 280);
   document.querySelector("#cart-open").focus();
+}
+
+function openPixPayment() {
+  const total = cartTotal();
+  if (total <= 0) {
+    showToast("Adicione um produto antes de gerar o Pix.");
+    return;
+  }
+
+  const txid = `RUF${Date.now().toString(36).toUpperCase()}`;
+  pixAmount.textContent = money.format(total);
+  document.querySelector("#pix-key").textContent = window.RufinoPix.key;
+  pixCode.value = window.RufinoPix.createPayload(total, txid);
+  pixDialog.hidden = false;
+  document.querySelector("#pix-close").focus();
+}
+
+function closePixPayment() {
+  pixDialog.hidden = true;
+  checkoutButton.focus();
+}
+
+async function copyPixCode() {
+  try {
+    await navigator.clipboard.writeText(pixCode.value);
+    showToast("Código Pix copiado. Confira o valor e o destinatário no banco.");
+  } catch {
+    pixCode.focus();
+    pixCode.select();
+    showToast("Cópia automática indisponível. O código está selecionado para copiar.");
+  }
 }
 
 document.querySelector("#search-form").addEventListener("submit", (event) => {
@@ -390,8 +429,18 @@ document.querySelector("#cart-items").addEventListener("click", (event) => {
 document.querySelector("#cart-open").addEventListener("click", openCart);
 document.querySelector("#cart-close").addEventListener("click", closeCart);
 backdrop.addEventListener("click", closeCart);
+checkoutButton.addEventListener("click", openPixPayment);
+document.querySelector("#pix-close").addEventListener("click", closePixPayment);
+document.querySelector("#pix-back").addEventListener("click", closePixPayment);
+document.querySelector("#pix-copy").addEventListener("click", copyPixCode);
+pixDialog.addEventListener("click", (event) => {
+  if (event.target === pixDialog) closePixPayment();
+});
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && cartDrawer.getAttribute("aria-hidden") === "false") {
+  if (event.key !== "Escape") return;
+  if (!pixDialog.hidden) {
+    closePixPayment();
+  } else if (cartDrawer.getAttribute("aria-hidden") === "false") {
     closeCart();
   }
 });
@@ -407,10 +456,6 @@ document.querySelector("#clear-search").addEventListener("click", () => {
       button.classList.toggle("active", button.dataset.category === "Todos"),
     );
   renderProducts();
-});
-
-document.querySelector("#checkout-button").addEventListener("click", () => {
-  showToast("Checkout de demonstração: nenhum pagamento ou pedido será realizado.");
 });
 
 document.addEventListener(
