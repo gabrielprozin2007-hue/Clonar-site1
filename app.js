@@ -3,10 +3,7 @@ const products = [
     id: "fone-pulse",
     name: "Fone Pulse sem fio",
     category: "Tecnologia",
-    price: 189.9,
-    oldPrice: 249.9,
-    rating: "4,9",
-    reviews: 128,
+    price: 1,
     badge: "MAIS AMADO",
     art: "🎧",
     image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85",
@@ -15,10 +12,7 @@ const products = [
     id: "tenis-urbano",
     name: "Tênis urbano movimento",
     category: "Moda",
-    price: 229.9,
-    oldPrice: null,
-    rating: "4,8",
-    reviews: 86,
+    price: 1,
     badge: "NOVO",
     art: "👟",
     image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85",
@@ -27,10 +21,7 @@ const products = [
     id: "relogio-tempo",
     name: "Relógio tempo leve",
     category: "Tecnologia",
-    price: 319.9,
-    oldPrice: 389.9,
-    rating: "4,9",
-    reviews: 204,
+    price: 1,
     badge: "OFERTA",
     art: "⌚",
     image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85",
@@ -39,10 +30,7 @@ const products = [
     id: "camera-instantanea",
     name: "Câmera instantânea retrô",
     category: "Tecnologia",
-    price: 459.9,
-    oldPrice: null,
-    rating: "4,7",
-    reviews: 53,
+    price: 1,
     badge: "PRA CRIAR",
     art: "📷",
     image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=85",
@@ -51,10 +39,7 @@ const products = [
     id: "perfume-jardim",
     name: "Perfume Jardim Solar",
     category: "Beleza",
-    price: 149.9,
-    oldPrice: 179.9,
-    rating: "4,8",
-    reviews: 92,
+    price: 1,
     badge: "OFERTA",
     art: "🌸",
     image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85",
@@ -63,11 +48,8 @@ const products = [
     id: "mochila-caminhos",
     name: "Mochila para novos caminhos",
     category: "Moda",
-    price: 199.9,
-    oldPrice: null,
-    rating: "4,9",
-    reviews: 117,
-    badge: "ESCOLHA VITRINA",
+    price: 1,
+    badge: "ESCOLHA RUFINO",
     art: "🎒",
     image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85",
   },
@@ -75,10 +57,7 @@ const products = [
     id: "lampada-acolhe",
     name: "Luminária aconchego",
     category: "Casa",
-    price: 119.9,
-    oldPrice: null,
-    rating: "4,7",
-    reviews: 64,
+    price: 1,
     badge: "CASA & AFETO",
     art: "💡",
     image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=85",
@@ -87,16 +66,122 @@ const products = [
     id: "garrafa-movimento",
     name: "Garrafa movimento 700 ml",
     category: "Esportes",
-    price: 79.9,
-    oldPrice: 99.9,
-    rating: "4,8",
-    reviews: 143,
+    price: 1,
     badge: "OFERTA",
     art: "💧",
     image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=700&q=85",
   },
+  {
+    id: "caixa-som",
+    name: "Caixa de som portátil",
+    category: "Tecnologia",
+    price: 1,
+    badge: "SOM EM TODO LUGAR",
+    art: "🔊",
+    image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=85",
+  },
+  {
+    id: "teclado-compacto",
+    name: "Teclado compacto",
+    category: "Tecnologia",
+    price: 1,
+    badge: "PARA SEU SETUP",
+    art: "⌨️",
+    image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=85",
+  },
+  {
+    id: "bolsa-casual",
+    name: "Bolsa casual do dia a dia",
+    category: "Moda",
+    price: 1,
+    badge: "NOVO",
+    art: "👜",
+    image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85",
+  },
+  {
+    id: "camiseta-basica",
+    name: "Camiseta básica essencial",
+    category: "Moda",
+    price: 1,
+    badge: "ESTILO LEVE",
+    art: "👕",
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85",
+  },
+  {
+    id: "caneca-ceramica",
+    name: "Caneca de cerâmica",
+    category: "Casa",
+    price: 1,
+    badge: "PAUSA COM ESTILO",
+    art: "☕",
+    image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=700&q=85",
+  },
+  {
+    id: "almofada-conforto",
+    name: "Almofada toque macio",
+    category: "Casa",
+    price: 1,
+    badge: "MAIS CONFORTO",
+    art: "🛋️",
+    image: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=700&q=85",
+  },
+  {
+    id: "hidratante-suave",
+    name: "Hidratante cuidado suave",
+    category: "Beleza",
+    price: 1,
+    badge: "CUIDE DE VOCÊ",
+    art: "🧴",
+    image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85",
+  },
+  {
+    id: "skincare-essencial",
+    name: "Sérum rotina essencial",
+    category: "Beleza",
+    price: 1,
+    badge: "ROTINA LEVE",
+    art: "✨",
+    image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=85",
+  },
+  {
+    id: "tapete-yoga",
+    name: "Tapete para alongamento",
+    category: "Esportes",
+    price: 1,
+    badge: "MEXA-SE",
+    art: "🧘",
+    image: "https://images.unsplash.com/photo-1592432678016-e910b452f9a2?auto=format&fit=crop&w=700&q=85",
+  },
+  {
+    id: "corda-treino",
+    name: "Corda de treino",
+    category: "Esportes",
+    price: 1,
+    badge: "ENERGIA EXTRA",
+    art: "🏃",
+    image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85",
+  },
+  {
+    id: "oculos-urbanos",
+    name: "Óculos de sol urbanos",
+    category: "Moda",
+    price: 1,
+    badge: "TOQUE FINAL",
+    art: "🕶️",
+    image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=85",
+  },
+  {
+    id: "bola-fitness",
+    name: "Bola para treino funcional",
+    category: "Esportes",
+    price: 1,
+    badge: "VAMOS TREINAR",
+    art: "🏀",
+    image: "https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=700&q=85",
+  },
 ];
 
+const cartStorageKey = "rufino-store-cart";
 const money = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "BRL",
@@ -116,7 +201,9 @@ let cart = loadCart();
 
 function loadCart() {
   try {
-    const saved = JSON.parse(localStorage.getItem("vitrina-cart") || "[]");
+    const storedCart =
+      localStorage.getItem(cartStorageKey) || localStorage.getItem("vitrina-cart") || "[]";
+    const saved = JSON.parse(storedCart);
     if (!Array.isArray(saved)) return [];
     return saved.filter(
       (item) =>
@@ -131,7 +218,7 @@ function loadCart() {
 }
 
 function saveCart() {
-  localStorage.setItem("vitrina-cart", JSON.stringify(cart));
+  localStorage.setItem(cartStorageKey, JSON.stringify(cart));
 }
 
 function renderProducts() {
@@ -157,15 +244,15 @@ function renderProducts() {
         <article class="product-card">
           <div class="product-image">
             <img src="${product.image}" data-art="${product.art}" alt="${product.name}" loading="lazy" />
-            <span class="product-badge ${product.oldPrice ? "sale" : ""}">${product.badge}</span>
+            <span class="product-badge">${product.badge}</span>
           </div>
           <p class="product-category">${product.category}</p>
           <h3 class="product-title">${product.name}</h3>
-          <div class="product-rating"><span aria-label="5 estrelas">★★★★★</span> ${product.rating} · ${product.reviews} avaliações</div>
+          <div class="product-rating"><span aria-hidden="true">✦</span> Produto de demonstração</div>
           <div class="product-price-row">
             <div class="product-price">
               <strong>${money.format(product.price)}</strong>
-              <small>${product.oldPrice ? `<s>${money.format(product.oldPrice)}</s> · ` : ""}ou 3x sem juros</small>
+              <small>Preço de teste</small>
             </div>
             <button class="add-cart" type="button" data-add="${product.id}" aria-label="Adicionar ${product.name} ao carrinho">+</button>
           </div>
@@ -323,7 +410,7 @@ document.querySelector("#clear-search").addEventListener("click", () => {
 });
 
 document.querySelector("#checkout-button").addEventListener("click", () => {
-  showToast("Este é um checkout demonstrativo; nenhuma compra será realizada.");
+  showToast("Checkout de demonstração: nenhum pagamento ou pedido será realizado.");
 });
 
 document.addEventListener(
